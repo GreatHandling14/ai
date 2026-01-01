@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Project Manager Services</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1A237E; /* Deep Indigo */
+            --secondary-color: #FF6F00; /* Amber/Orange */
+            --accent-light: #E8EAF6;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+            color: var(--text-dark);
+            line-height: 1.6;
+            width: 720px;
+            margin: 0 auto;
+            min-height: 960px;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #283593 100%);
+            color: var(--white);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #E0E0E0;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-img-container {
+            width: 250px;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-img-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-img-container::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: calc(100% + 10px);
+            height: calc(100% + 10px);
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .btn-hero {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 40px 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: auto;
+        }
+
+        /* About/Expertise */
+        .expertise-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .expertise-text {
+            flex: 1;
+        }
+
+        .expertise-text h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .check-list i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            background: #F9FAFB;
+            padding: 40px 0;
+        }
+
+        .case-studies-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .case-studies-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .case-studies-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 0 40px;
+        }
+
+        .case-study-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-study-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .case-study-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+
+        .case-study-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .case-study-type {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .case-study-description {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .case-study-result {
+            background: #F3F4F6;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .case-study-result-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-right: 10px;
+        }
+
+        .case-study-result-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Metrics Section */
+        .metrics-showcase {
+            background: #F3F4F6;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .metrics-showcase h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .chart-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 40px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+            outline: none;
+        }
+
+        /* Honeypot field - invisible to humans but visible to bots */
+        .honeypot-field {
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 0;
+            width: 0;
+            z-index: -1;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #E65100;
+            transform: translateY(-2px);
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+
+        .error-message {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Decorative Elements */
+        .circle-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            z-index: 0;
+        }
+
+        /* Form Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Telegram Popup */
+        .telegram-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            max-width: 320px;
+            display: none;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .telegram-popup.show {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .telegram-popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .telegram-popup-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #229ED9;
+        }
+
+        .telegram-popup-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .telegram-popup-content {
+            margin-bottom: 15px;
+        }
+
+        .telegram-popup-text {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .telegram-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #229ED9;
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .telegram-btn:hover {
+            background: #1A8BC4;
+        }
+
+        .telegram-popup-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .telegram-popup-profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .telegram-popup-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .telegram-popup-username {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Telegram CTA after form submission */
+        .telegram-cta {
+            background: linear-gradient(135deg, #229ED9 0%, #1A8BC4 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--white);
+            display: none;
+        }
+
+        .telegram-cta.show {
+            display: block;
+        }
+
+        .telegram-cta h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .telegram-cta p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .telegram-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: #229ED9;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .telegram-cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                flex-direction: column;
+            }
+            
+            .section {
+                padding: 30px 20px;
+            }
+            
+            .expertise-container {
+                flex-direction: column;
+            }
+            
+            .case-studies-grid {
+                margin: 0 20px;
+            }
+            
+            .telegram-popup {
+                right: 20px;
+                left: 20px;
+                max-width: none;
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">
+            <i class="material-icons">analytics</i>
+            MarketLead
+        </div>
+        <a href="#contact" class="nav-cta">Book Call</a>
+    </nav>
+
+    <header class="hero">
+        <div class="circle-bg"></div>
+        <div class="hero-img-container">
+            <img src="https://z-cdn-media.chatglm.cn/files/07f41146-7f1e-45aa-9a64-43fb31056a43.png?auth_key=1867281961-05d58edd57f34e3fa68ba1e708c1cb24-0-bcc26b8ff32e163e1c7fa659dae27e92" alt="Marketing Manager Portrait" class="hero-img">
+        </div>
+        <h1>Data-Driven Strategies for Measurable Growth</h1>
+        <p>I help businesses scale by building robust marketing metrics systems and executing high-impact growth strategies.</p>
+        <a href="#contact" class="btn-hero" id="openModal">
+            Start Growing Today
+            <i class="material-icons">arrow_forward</i>
+        </a>
+    </header>
+
+    <div class="section">
+        <h2 class="section-title">My Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="material-icons">bar_chart</i>
+                </div>
+                <h3>Marketing Metrics</h3>
+                <p>Building infrastructure to track performance. I define KPIs that matter and set up dashboards for real-time decision making.</p>
+                <img src="https://sfile.chatglm.cn/images-ppt/3a1aecd3f729.png" alt="Analytics Dashboard" class="service-img">
+            </div>
+            <div class="service-card">
+                <div class="icon-box">
+                    <i class="material-icons">rocket_launch</i>
+                </div>
+                <h3>Growth Strategy</h3>
+                <p>Developing comprehensive roadmaps to increase market share and revenue. From market entry to scaling operations.</p>
+                <img src="https://sfile.chatglm.cn/images-ppt/b25e8eea7d14.png" alt="Growth Strategy Chart" class="service-img">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Why Work With Me?</h2>
+        <div class="expertise-container">
+            <div class="expertise-text">
+                <h3>More than just management. <br>Results-driven leadership.</h3>
+                <p style="color: var(--text-light); margin-bottom: 15px;">As a Marketing Project Manager, I bridge gap between creative vision and analytical execution.</p>
+                <ul class="check-list">
+                    <li><i class="material-icons">check_circle</i> Customized KPI Frameworks</li>
+                    <li><i class="material-icons">check_circle</i> End-to-End Project Execution</li>
+                    <li><i class="material-icons">check_circle</i> Data-Backed Decision Making</li>
+                    <li><i class="material-icons">check_circle</i> Agile Marketing Methodologies</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="case-studies">
+        <h2 class="case-studies-title">Case Studies</h2>
+        <div class="case-studies-grid">
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-icon">
+                        <i class="material-icons">public</i>
+                    </div>
+                    <div class="case-study-title">International Market Expansion</div>
+                </div>
+                <div class="case-study-type">SaaS Service</div>
+                <p class="case-study-description">Developed and implemented a strategy to launch a transport monitoring system into international markets, focusing on target audience analysis and localization of marketing campaigns.</p>
+                <div class="case-study-result">
+                    <div class="case-study-result-label">Result: Cost per new customer</div>
+                    <div class="case-study-result-value">$10</div>
+                </div>
+            </div>
+            
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-icon">
+                        <i class="material-icons">home</i>
+                    </div>
+                    <div class="case-study-title">Luxury Real Estate Lead Generation</div>
+                </div>
+                <div class="case-study-type">Real Estate Developer</div>
+                <p class="case-study-description">Created a comprehensive lead generation strategy for selling luxury villas in Thailand, including targeted advertising campaigns and optimization of conversion funnels.</p>
+                <div class="case-study-result">
+                    <div class="case-study-result-label">Result: Cost per qualified lead</div>
+                    <div class="case-study-result-value">$50</div>
+                </div>
+            </div>
+            
+            <div class="case-study-card">
+                <div class="case-study-header">
+                    <div class="case-study-icon">
+                        <i class="material-icons">directions_car</i>
+                    </div>
+                    <div class="case-study-title">Marketing Budget Optimization</div>
+                </div>
+                <div class="case-study-type">Major Automotive Holding</div>
+                <p class="case-study-description">Conducted a thorough audit of marketing channels and implemented an optimization strategy that significantly reduced costs while maintaining lead quality.</p>
+                <div class="case-study-result">
+                    <div class="case-study-result-label">Result: Budget savings from $700K to</div>
+                    <div class="case-study-result-value">$350K</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">The Process</h2>
+        <div class="metrics-showcase">
+            <h3>Transparent. Measurable. Scalable.</h3>
+            <div style="display: flex; justify-content: space-around; margin-top: 20px; text-align: left;">
+                <div style="flex: 1; padding: 10px;">
+                    <strong style="color: var(--secondary-color);">1. Audit</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">Analyze current metrics and gaps.</p>
+                </div>
+                <div style="flex: 1; padding: 10px; border-left: 1px solid #ddd; border-right: 1px solid #ddd;">
+                    <strong style="color: var(--secondary-color);">2. Strategy</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">Develop tailored growth plans.</p>
+                </div>
+                <div style="flex: 1; padding: 10px;">
+                    <strong style="color: var(--secondary-color);">3. Grow</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">Execute, monitor, and scale.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form-section" id="contact">
+        <h2>Get in Touch</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: var(--text-light);">Ready to scale your marketing? Fill out form below and I'll get back to you within 24 hours.</p>
+        
+        <form id="contactForm" action="https://formspree.io/f/xqazvqkl" method="POST">
+            <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" id="name" name="name" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-input" required>
+            </div>
+            
+            <!-- Honeypot field for bot protection -->
+            <input type="text" name="b_check" class="honeypot-field" tabindex="-1" autocomplete="off">
+            
+            <button type="submit" class="btn-submit">
+                Send Request
+                <i class="material-icons">send</i>
+            </button>
+            
+            <div id="formMessage" class="form-message"></div>
+        </form>
+
+        <!-- Telegram CTA after form submission -->
+        <div id="telegramCta" class="telegram-cta">
+            <h3>Prefer instant communication?</h3>
+            <p>Connect with me directly on Telegram for a quick response to your project needs.</p>
+            <a href="https://t.me/pro_slam" target="_blank" class="telegram-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                @pro_slam
+            </a>
+        </div>
+    </div>
+
+    <!-- Telegram Popup -->
+    <div class="telegram-popup" id="telegramPopup">
+        <button class="telegram-popup-close" id="closeTelegramPopup">×</button>
+        <div class="telegram-popup-profile">
+            <img src="https://z-cdn-media.chatglm.cn/files/07f41146-7f1e-45aa-9a64-43fb31056a43.png?auth_key=1867281961-05d58edd57f34e3fa68ba1e708c1cb24-0-bcc26b8ff32e163e1c7fa659dae27e92" alt="Profile" class="telegram-popup-avatar">
+            <div>
+                <div class="telegram-popup-name">Marketing Expert</div>
+                <div class="telegram-popup-username">@pro_slam</div>
+            </div>
+        </div>
+        <div class="telegram-popup-content">
+            <p class="telegram-popup-text">Have questions? Write to me directly on Telegram for a quick response!</p>
+        </div>
+        <a href="https://t.me/pro_slam" target="_blank" class="telegram-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Chat on Telegram
+        </a>
+    </div>
+
+    <!-- Modal for Contact Form -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2>Request a Consultation</h2>
+            <p>Fill out form below and I'll get back to you within 24 hours.</p>
+            
+            <form id="modalForm" action="https://formspree.io/f/xqazvqkl" method="POST">
+                <div class="form-group">
+                    <label for="modal-name" class="form-label">Your Name</label>
+                    <input type="text" id="modal-name" name="name" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="modal-phone" name="phone" class="form-input" required>
+                </div>
+                
+                <!-- Honeypot field for bot protection -->
+                <input type="text" name="b_check" class="honeypot-field" tabindex="-1" autocomplete="off">
+                
+                <button type="submit" class="btn-submit">
+                    Send Request
+                    <i class="material-icons">send</i>
+                </button>
+                
+                <div id="modalFormMessage" class="form-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 MarketLead Consulting. All rights reserved.</p>
+        <div style="margin-top: 10px; display: flex; justify-content: center; gap: 15px;">
+            <i class="material-icons" style="font-size: 1.2rem;">email</i>
+            <i class="material-icons" style="font-size: 1.2rem;">linkedin</i>
+            <i class="material-icons" style="font-size: 1.2rem;">public</i>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('contactModal');
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        openModalBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        });
+        
+        closeModalBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Telegram popup functionality
+        const telegramPopup = document.getElementById('telegramPopup');
+        const closeTelegramPopup = document.getElementById('closeTelegramPopup');
+        
+        // Show telegram popup after scrolling 50% of the page
+        window.addEventListener('scroll', function() {
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            if (scrollPercent >= 50 && !sessionStorage.getItem('telegramPopupShown')) {
+                telegramPopup.classList.add('show');
+                sessionStorage.setItem('telegramPopupShown', 'true');
+            }
+        });
+        
+        closeTelegramPopup.addEventListener('click', function() {
+            telegramPopup.classList.remove('show');
+        });
+        
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            const formMessage = document.getElementById('formMessage');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            const telegramCta = document.getElementById('telegramCta');
+            
+            // Check honeypot field for bot detection
+            const honeypotField = this.querySelector('input[name="b_check"]');
+            if (honeypotField && honeypotField.value !== '') {
+                // This is likely a bot, don't submit
+                formMessage.textContent = 'Your request has been submitted successfully!';
+                formMessage.className = 'form-message success-message';
+                formMessage.style.display = 'block';
+                this.reset();
+                
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+                
+                e.preventDefault();
+                return;
+            }
+            
+            submitBtn.innerHTML = '<i class="material-icons">hourglass_empty</i> Sending...';
+            submitBtn.disabled = true;
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    formMessage.textContent = 'Thank you for your request! I will get back to you soon.';
+                    formMessage.className = 'form-message success-message';
+                    formMessage.style.display = 'block';
+                    this.reset();
+                    
+                    // Show telegram CTA after successful form submission
+                    telegramCta.classList.add('show');
+                    
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                    }, 5000);
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            formMessage.textContent = data["errors"].map(error => error["message"]).join(", ");
+                        } else {
+                            formMessage.textContent = 'Oops! There was a problem submitting your form. Please try again.';
+                        }
+                        formMessage.className = 'form-message error-message';
+                        formMessage.style.display = 'block';
+                    });
+                }
+            }).catch(error => {
+                formMessage.textContent = 'Oops! There was a problem submitting your form. Please try again.';
+                formMessage.className = 'form-message error-message';
+                formMessage.style.display = 'block';
+            }).finally(() => {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            });
+            
+            e.preventDefault();
+        });
+        
+        // Modal form submission handling
+        document.getElementById('modalForm').addEventListener('submit', function(e) {
+            const formMessage = document.getElementById('modalFormMessage');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Check honeypot field for bot detection
+            const honeypotField = this.querySelector('input[name="b_check"]');
+            if (honeypotField && honeypotField.value !== '') {
+                // This is likely a bot, don't submit
+                formMessage.textContent = 'Your request has been submitted successfully!';
+                formMessage.className = 'form-message success-message';
+                formMessage.style.display = 'block';
+                this.reset();
+                
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                    modal.style.display = 'none';
+                }, 2000);
+                
+                e.preventDefault();
+                return;
+            }
+            
+            submitBtn.innerHTML = '<i class="material-icons">hourglass_empty</i> Sending...';
+            submitBtn.disabled = true;
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    formMessage.textContent = 'Thank you for your request! I will get back to you soon.';
+                    formMessage.className = 'form-message success-message';
+                    formMessage.style.display = 'block';
+                    this.reset();
+                    
+                    setTimeout(() => {
+                        formMessage.style.display = 'none';
+                        modal.style.display = 'none';
+                    }, 2000);
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            formMessage.textContent = data["errors"].map(error => error["message"]).join(", ");
+                        } else {
+                            formMessage.textContent = 'Oops! There was a problem submitting your form. Please try again.';
+                        }
+                        formMessage.className = 'form-message error-message';
+                        formMessage.style.display = 'block';
+                    });
+                }
+            }).catch(error => {
+                formMessage.textContent = 'Oops! There was a problem submitting your form. Please try again.';
+                formMessage.className = 'form-message error-message';
+                formMessage.style.display = 'block';
+            }).finally(() => {
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            });
+            
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
